@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darelli Akhil — Data & AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1720;
+    --bg-elevated:#141F2B;
+    --bg-card:#101B26;
+    --line:rgba(237,239,242,0.09);
+    --line-strong:rgba(237,239,242,0.16);
+    --text:#EDEFF2;
+    --text-dim:#8B96A5;
+    --text-faint:#5C6675;
+    --validated:#3ECDB0;
+    --validated-dim:rgba(62,205,176,0.12);
+    --progress:#E8A33D;
+    --progress-dim:rgba(232,163,61,0.12);
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html, body{width:100%;overflow-x:hidden;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{max-width:100%;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;width:100%;}
+  .project-grid > *, .archive-grid > *, .skill-groups > *{min-width:0;}
+
+  /* ---------- eyebrow / section labels ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--line-strong);
+  }
+  .eyebrow .tag{color:var(--validated);}
+
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:72px 0 96px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:24px;
+    margin-bottom:56px;
+  }
+  .brand{font-family:var(--mono);font-size:13px;color:var(--text-dim);letter-spacing:0.06em;}
+  .stamp{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--validated);
+    border:1px solid var(--validated);
+    padding:6px 12px;
+    border-radius:3px;
+    transform:rotate(3deg);
+    background:var(--validated-dim);
+    white-space:nowrap;
+    display:flex;align-items:center;gap:7px;
+  }
+  .stamp::before{content:"✓";font-weight:700;}
+
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(42px,7vw,78px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--validated);}
+  .hero .role{
+    font-family:var(--mono);
+    font-size:15px;
+    color:var(--text-dim);
+    margin-bottom:28px;
+    max-width:640px;
+  }
+  .hero .summary{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:620px;
+    margin-bottom:36px;
+  }
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .contact-row a, .contact-row span{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:8px 13px;
+    border:1px solid var(--line-strong);
+    border-radius:3px;
+    color:var(--text-dim);
+    text-decoration:none;
+    transition:border-color .15s, color .15s;
+  }
+  .contact-row a:hover{border-color:var(--validated);color:var(--validated);}
+
+  /* ---------- PROCESS LOG (experience) ---------- */
+  h2.section-title{
+    font-family:var(--display);
+    font-size:32px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .section-sub{color:var(--text-dim);font-size:15px;margin-bottom:48px;max-width:560px;}
+
+  .log-entry{
+    position:relative;
+    padding:0 0 40px 24px;
+    border-left:1px solid var(--line-strong);
+    max-width:640px;
+  }
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:"";
+    position:absolute;
+    top:4px;left:-5px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--validated);
+  }
+  .log-date{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    display:block;
+    margin-bottom:10px;
+  }
+  .log-body h3{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:3px;}
+  .log-body .org{
+    font-family:var(--mono);font-size:12.5px;color:var(--validated);
+    margin-bottom:14px;display:block;
+  }
+  .log-body ul{list-style:none;}
+  .log-body li{
+    color:var(--text-dim);font-size:14.5px;
+    padding-left:16px;position:relative;margin-bottom:9px;
+    overflow-wrap:break-word;
+  }
+  .log-body li::before{
+    content:"—";position:absolute;left:0;color:var(--text-faint);
+  }
+
+  /* ---------- VALIDATION (skills) ---------- */
+  .skill-groups{display:grid;gap:28px;}
+  .skill-group{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 24px;
+  }
+  .skill-group h4{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin-bottom:14px;
+  }
+  .pill-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .pill{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:6px 11px;
+    border-radius:3px;
+    display:flex;align-items:center;gap:6px;
+    border:1px solid var(--line-strong);
+    color:var(--text);
+  }
+  .pill.validated{background:var(--validated-dim);border-color:rgba(62,205,176,0.35);}
+  .pill.validated::before{content:"✓";color:var(--validated);}
+  .pill.progress{background:var(--progress-dim);border-color:rgba(232,163,61,0.35);}
+  .pill.progress::before{content:"◐";color:var(--progress);}
+
+  .legend{display:flex;gap:22px;margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+  .legend span{display:flex;align-items:center;gap:7px;}
+  .legend .dot{width:8px;height:8px;border-radius:50%;}
+  .legend .dot.v{background:var(--validated);}
+  .legend .dot.p{background:var(--progress);}
+
+  /* ---------- OUTPUT (projects) ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .project-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+    display:flex;flex-direction:column;
+    transition:border-color .15s, transform .15s;
+  }
+  .project-card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+  .project-card .status{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:inline-flex;align-items:center;gap:6px;
+    width:fit-content;
+  }
+  .project-card .status.done{color:var(--validated);}
+  .project-card .status.wip{color:var(--progress);}
+  .project-card .status::before{content:"●";font-size:8px;}
+  .project-card h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:10px;}
+  .project-card p{font-size:13.5px;color:var(--text-dim);flex-grow:1;margin-bottom:16px;}
+  .tech-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tech-tags span{
+    font-family:var(--mono);font-size:11px;color:var(--text-faint);
+    border:1px solid var(--line);padding:3px 8px;border-radius:3px;
+  }
+
+  /* ---------- ARCHIVE (education/certs) ---------- */
+  .archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;}
+  .archive-block h4{
+    font-family:var(--mono);font-size:12px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--text-faint);margin-bottom:18px;
+  }
+  .archive-item{margin-bottom:20px;}
+  .archive-item:last-child{margin-bottom:0;}
+  .archive-item .a-title{font-family:var(--display);font-size:16px;font-weight:600;margin-bottom:3px;}
+  .archive-item .a-org{font-size:13.5px;color:var(--text-dim);margin-bottom:2px;}
+  .archive-item .a-date{font-family:var(--mono);font-size:11.5px;color:var(--text-faint);}
+
+  /* ---------- FOOTER / CONNECT ---------- */
+  footer{padding:80px 0 60px;text-align:center;}
+  footer h2{
+    font-family:var(--display);font-size:clamp(28px,5vw,44px);font-weight:600;
+    margin-bottom:16px;
+  }
+  footer p{color:var(--text-dim);margin-bottom:32px;}
+  .footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:60px;}
+  .footer-links a{
+    font-family:var(--mono);font-size:13px;
+    padding:11px 20px;border:1px solid var(--line-strong);border-radius:3px;
+    text-decoration:none;color:var(--text);transition:all .15s;
+  }
+  .footer-links a.primary{background:var(--validated);color:#0F1720;border-color:var(--validated);font-weight:600;}
+  .footer-links a:hover{border-color:var(--validated);color:var(--validated);}
+  .footer-links a.primary:hover{opacity:0.88;color:#0F1720;}
+  .footnote{font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:700px){
+    .wrap{padding:0 20px;}
+    section{padding:60px 0;}
+    .hero-top{flex-direction:row;align-items:center;}
+  }
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="brand">DARELLI_AKHIL.RECORD</span>
+      <span class="stamp">VALIDATED</span>
+    </div>
+    <h1>Darelli Akhil<span>.</span></h1>
+    <p class="role">Associate Analyst — Data Validation &amp; QA · Cambridge University Assessment Evaluation (UK)</p>
+    <p class="summary">I clean, validate, and visualize data for a living — using Python, SQL, Excel, and Power BI to catch errors before they ship. Now extending the same rigor into AI: prompt engineering, LangChain, and agent-based systems, to build things that reason as carefully as I QA them.</p>
+    <div class="contact-row">
+      <a href="mailto:darelliakhil5992@gmail.com">darelliakhil5992@gmail.com</a>
+      <a href="tel:+919652211185">+91 96522 11185</a>
+      <a href="https://github.com/akhildarelli" target="_blank" rel="noopener">github.com/akhildarelli</a>
+      <a href="https://linkedin.com/in/akhildarelli" target="_blank" rel="noopener">linkedin.com/in/akhildarelli</a>
+      <span>Hyderabad, India</span>
+      <span>Open to Relocation</span>
+    </div>
+  </div>
+</header>
+
+<section id="process-log">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="tag">PROCESS LOG</span> — where I've applied it</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">An audit trail of roles where I turned raw data into trustworthy answers.</p>
+
+    <div class="log-entry">
+      <span class="log-date">2026 — Present</span>
+      <div class="log-body">
+        <h3>Associate Analyst</h3>
+        <span class="org">Tech Mahindra · Cambridge University Assessment Evaluation (UK Client)</span>
+        <ul>
+          <li>Evaluated student answer scripts against assessment guidelines, flagging errors and discrepancies during review.</li>
+          <li>Coordinated directly with UK-based client stakeholders to clarify requirements and align on assessment standards.</li>
+          <li>Performed quality checks and validation on assessment data to catch issues before sign-off.</li>
+          <li>Ensured consistency and accuracy across processed academic records, meeting client SLAs.</li>
+          <li>Supported process improvement initiatives to enhance operational efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <span class="log-date">Jan 2026</span>
+      <div class="log-body">
+        <h3>Data Analyst Intern (Virtual)</h3>
+        <span class="org">The Developers Arena</span>
+        <ul>
+          <li>Performed data cleaning, preprocessing, and transformation using Pandas and NumPy.</li>
+          <li>Conducted exploratory data analysis to identify trends and insights.</li>
+          <li>Built visualizations and dashboards using Matplotlib, Seaborn, and Plotly.</li>
+          <li>Improved data accuracy and supported data-driven decision-making.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="validation">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="tag">VALIDATION</span> — status of each skill</div>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">Marked the way I'd mark a dataset: validated skills I use in production work, and fields still in progress.</p>
+
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h4>Languages &amp; Core CS</h4>
+        <div class="pill-row">
+          <span class="pill validated">Python</span>
+          <span class="pill validated">SQL</span>
+          <span class="pill validated">OOPs</span>
+          <span class="pill validated">DBMS</span>
+          <span class="pill validated">Operating Systems</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Data Analysis &amp; Visualization</h4>
+        <div class="pill-row">
+          <span class="pill validated">Pandas</span>
+          <span class="pill validated">NumPy</span>
+          <span class="pill validated">Matplotlib</span>
+          <span class="pill validated">Seaborn</span>
+          <span class="pill validated">Data Cleaning</span>
+          <span class="pill validated">EDA</span>
+          <span class="pill validated">Data Validation</span>
+          <span class="pill validated">Data Transformation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Business Intelligence &amp; Machine Learning</h4>
+        <div class="pill-row">
+          <span class="pill validated">Power BI</span>
+          <span class="pill validated">Microsoft Excel</span>
+          <span class="pill validated">Scikit-learn</span>
+          <span class="pill validated">Regression</span>
+          <span class="pill validated">Classification</span>
+          <span class="pill validated">Clustering</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Artificial Intelligence</h4>
+        <div class="pill-row">
+          <span class="pill validated">Prompt Engineering</span>
+          <span class="pill progress">LangChain</span>
+          <span class="pill progress">OpenAI API</span>
+          <span class="pill progress">AI Agents</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Developer Tools</h4>
+        <div class="pill-row">
+          <span class="pill validated">Git</span>
+          <span class="pill validated">GitHub</span>
+          <span class="pill validated">VS Code</span>
+          <span class="pill progress">Jenkins (Basics)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot v"></span>Validated — used in real work</span>
+      <span><span class="dot p"></span>In progress — actively learning</span>
+    </div>
+  </div>
+</section>
+
+<section id="output">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="tag">OUTPUT</span> — what I've shipped</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">From dashboards to sensors to an AI-powered learning platform in progress.</p>
+
+    <div class="project-grid">
+      <div class="project-card">
+        <span class="status wip">In progress</span>
+        <h3>Infinexa AI — Learning Platform</h3>
+        <p>An AI-powered learning platform generating personalized roadmaps, project-based learning, and AI-assisted mentorship. Building the recommendation engine, auth, progress tracking, REST APIs, and an AI chatbot module.</p>
+        <div class="tech-tags"><span>React.js</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>OpenAI API (Planned)</span></div>
+      </div>
+
+      <div class="project-card">
+        <span class="status done">Completed</span>
+        <h3>Sales Data Analysis</h3>
+        <p>Cleaned and preprocessed raw sales datasets, ran exploratory analysis to surface trends and patterns, and turned findings into visualizations that drove business decisions.</p>
+        <div class="tech-tags"><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span></div>
+      </div>
+
+      <div class="project-card">
+        <span class="status done">Completed</span>
+        <h3>E-Waste Management Application</h3>
+        <p>An application promoting responsible e-waste recycling, with location-based discovery of nearby disposal centers.</p>
+        <div class="tech-tags"><span>Location Services</span><span>App Development</span></div>
+      </div>
+
+      <div class="project-card">
+        <span class="status done">Completed</span>
+        <h3>IoT-Based Smart Waste Monitoring</h3>
+        <p>A real-time waste monitoring system built on IoT sensors, streaming live data to ThingSpeak with automated alerts for data-driven collection decisions.</p>
+        <div class="tech-tags"><span>Arduino</span><span>IoT Sensors</span><span>ThingSpeak</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap reveal">
+    <div class="eyebrow"><span class="tag">ARCHIVE</span> — education &amp; certifications</div>
+    <h2 class="section-title">Records</h2>
+
+    <div class="archive-grid">
+      <div class="archive-block">
+        <h4>Education</h4>
+        <div class="archive-item">
+          <div class="a-title">B.Tech, Computer Science &amp; Engineering</div>
+          <div class="a-org">KG Reddy College of Engineering and Technology</div>
+          <div class="a-date">2022 — 2026</div>
+        </div>
+      </div>
+
+      <div class="archive-block">
+        <h4>Certifications</h4>
+        <div class="archive-item">
+          <div class="a-title">Data Science &amp; Analytics Internship Certificate</div>
+          <div class="a-org">The Developers Arena — 2-month program covering data cleaning, EDA, visualization &amp; reporting</div>
+          <div class="a-date">March 2026</div>
+        </div>
+        <div class="archive-item">
+          <div class="a-title">Project Based Learning: Front End Web Development</div>
+          <div class="a-org">IBM SkillsBuild, in collaboration with CSRBOX — HTML, CSS, JavaScript</div>
+          <div class="a-date">Jul — Aug 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <div class="wrap">
+    <h2>Let's validate<br>something together.</h2>
+    <p>Open to relocation · Fluent in English, Telugu, and Hindi</p>
+    <div class="footer-links">
+      <a class="primary" href="mailto:darelliakhil5992@gmail.com">Email me</a>
+      <a href="https://linkedin.com/in/akhildarelli" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/akhildarelli" target="_blank" rel="noopener">GitHub</a>
+      <a href="tel:+919652211185">Call</a>
+    </div>
+    <p class="footnote">RECORD STATUS: VALIDATED · LAST PROCESSED 2026</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
